@@ -37,7 +37,7 @@ export function useStoreUser() {
     // a different identity
   }, [isAuthenticated, storeUser, user?.id]);
   // Combine the local state with the state from context
-  console.log(isLoading, isAuthenticated, userId);
+  // console.log(isLoading, isAuthenticated, userId);
   
   return {
     

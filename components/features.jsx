@@ -1,10 +1,10 @@
 "use client";
 
-import useInterfaceObserver from "@/hooks/use-intersection-observer";
+import useIntersectionObserver from "@/hooks/use-intersection-observer";
 import React, { useState } from "react";
 
 const FeatureCard = ({ icon, title, description, delay = 0 }) => {
-  const [ref, isVisible] = useInterfaceObserver();
+  const [ref, isVisible] = useIntersectionObserver();
   const [isHovered, setIsHovered] = useState();
 
   return (

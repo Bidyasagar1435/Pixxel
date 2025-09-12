@@ -1,5 +1,6 @@
 import Features from "@/components/features";
 import HeroSection from "@/components/hero";
+import Pricing from "@/components/pricing";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -38,11 +39,12 @@ export default function Home() {
       {/* Features */}
       <Features />
       {/* Prising */}
+      <Pricing />
 
       <section className="py-20 text-center">
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="text-6xl font-bold mb-6">
-            Ready{" "}
+            Ready To{" "}
             <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
               Create Something Amazing?
             </span>

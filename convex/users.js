@@ -42,7 +42,7 @@ export const store = mutation({
 });
 
 export const getCurrentUser = query({
-  handeler: async (ctx) => {
+  handler: async (ctx) => {
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) {
       throw new Error("Not authenticated");
