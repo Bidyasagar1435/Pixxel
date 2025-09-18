@@ -29,7 +29,7 @@ export const create = mutation({
       }
     }
 
-    await ctx.db.insert("projects", {
+    const projectId = await ctx.db.insert("projects", {
       title: args.title,
       userId: user_id,
       originalImageUrl: args.originalImageUrl,
@@ -53,20 +53,6 @@ export const create = mutation({
   },
 });
 
-// export const getUserProjects = query({
-//   handler: async (ctx, args) => {
-//     const user = await ctx.runQuery(internal.users.getCurrentUser, {});
-//     if (!user) return [];
-
-//     const projects = await ctx.db
-//       .query("projects")
-//       .withIndex("by_user_updated", (q) => q.eq("userId", user._id))
-//       .order("desc") // orders by updatedAt because that's the second field in the index
-//       .collect();
-
-//     return projects;
-//   },
-// });
 
 export const getUserProjects = query({
   handler: async (ctx) => {

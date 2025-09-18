@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import UpgradeModal from "@/components/upgrade-modal";
 import { api } from "@/convex/_generated/api";
 import { useConvexMutation, useConvexQuery } from "@/hooks/use-convex-query";
 import { usePlanAccess } from "@/hooks/use-plan-access";
@@ -65,11 +66,11 @@ const NewProjectModal = ({ isOpen, onClose }) => {
   });
 
   const handleCreateProject = async () => {
-    if (!canCreate) {
+    if (true) {
       setShowUpgradeModal(true);
       return;
     }
-    
+
     if (!selectedFile || !projectTitle.trim()) {
       toast.error("Please select an image and enter a project title");
       return;
@@ -248,6 +249,13 @@ const NewProjectModal = ({ isOpen, onClose }) => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <UpgradeModal
+        isOpen={showUpgradeModal}
+        onClose={() => setShowUpgradeModal(false)}
+        restrictedTool="projects"
+        reson="Free plan is limited to 3 projects. Upgrade to pro for unlimited projects and access to all AI editing tools"
+      />
     </>
   );
 };
